@@ -127,21 +127,34 @@
 @media print{.visual-figure,.image-dialog{display:none!important}.role{display:block;border:0;box-shadow:none;background:white;padding:10px 0}.role-meta{border:0;padding:0}.project-points{display:block;border:0;padding:0}.project-points .point{border:0;background:white}}
 
 
-/* Interactive analytical models: spatial visualizations rather than generic icons. */
-.capability-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:10px}
-.capability-card{overflow:hidden;border:1px solid #39485e;border-radius:12px;background:linear-gradient(145deg,#17273b,#101a2a);box-shadow:0 12px 30px #03071044;min-width:0}
-.capability-card:hover{border-color:#bda06b70}
-.capability-stage{position:relative;isolation:isolate;background:radial-gradient(ellipse at 52% 40%,#253957 0,#111e31 48%,#0a1423 100%);border-bottom:1px solid #34455c}
-.capability-canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;cursor:grab;touch-action:pan-y}
-.capability-canvas:active{cursor:grabbing}
-.rotate-model{display:grid;place-items:center;position:absolute;right:13px;bottom:13px;width:38px;height:38px;border-radius:8px;border:1px solid #d7b87970;background:#132034d9;color:var(--gold-light);font-size:1.35rem;cursor:pointer;line-height:1}
-.rotate-model:hover{background:#27374b;border-color:var(--gold)}
-.capability-content{padding:20px 24px 24px}
-.capability-content h3{font-size:1.26rem;font-weight:650;line-height:1.3;margin-bottom:8px;color:#f2e2c3}
-.capability-content p{font-size:.93rem;color:var(--muted)}
-.model-note{color:var(--muted);font-size:.75rem;margin:0 0 30px;text-align:right}
-@media(max-width:640px){.capability-gallery{grid-template-columns:1fr;gap:14px}.capability-content{padding:17px 19px}.model-note{text-align:left}.rotate-model{width:42px;height:42px}}
-@media print{.capability-gallery{display:block}.capability-card{break-inside:avoid;background:none;border:0;box-shadow:none}.capability-stage,.model-note{display:none}.capability-content{padding:8px 0}.capability-content h3,.capability-content p{color:#333}}
+/* Capability atlas — one coherent, explorable spatial environment. */
+.capability-atlas{border:1px solid #354760;border-radius:14px;overflow:hidden;background:#0e1929;box-shadow:0 24px 60px #02071070;margin:0 0 26px}
+.atlas-stage{position:relative;isolation:isolate;background:radial-gradient(ellipse at 52% 40%,#20374c 0,#111f32 48%,#080f1b 100%);border-bottom:1px solid #34455c;overflow:hidden}
+.atlas-canvas{width:100%;height:auto;aspect-ratio:1200/650;display:block;cursor:grab;touch-action:pan-y}
+.atlas-canvas:active{cursor:grabbing}
+.atlas-hud{position:absolute;top:18px;left:22px;pointer-events:none;display:flex;align-items:center;gap:9px;color:#b8c7d7;font-size:.73rem;letter-spacing:.11em;text-transform:uppercase}
+.atlas-hud i{width:7px;height:7px;border-radius:50%;background:#d7b879;box-shadow:0 0 12px #d7b87980}
+.atlas-tools{position:absolute;bottom:16px;right:18px;display:flex;gap:6px}
+.atlas-tools button{width:40px;height:40px;border:1px solid #52647a;background:#0c1728e8;color:#e0c99b;border-radius:7px;cursor:pointer;font-size:1.15rem;line-height:1}
+.atlas-tools button:hover,.atlas-tools button:focus-visible{background:#233951;border-color:#e0c99b}
+.atlas-tools button:disabled{opacity:.35;cursor:default}
+.atlas-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#34455c;border-bottom:1px solid #34455c}
+.atlas-tab{appearance:none;border:0;background:#152236;color:#b8c7d7;padding:16px 9px;font-size:.82rem;font-weight:600;cursor:pointer;min-height:55px}
+.atlas-tab[aria-pressed=true]{color:#f3dca9;background:#25364a;box-shadow:inset 0 -2px #d7b879}
+.atlas-tab:hover{background:#293b51}
+.atlas-detail{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.2fr);gap:30px;padding:25px 28px 28px;align-items:center;background:linear-gradient(110deg,#16263a,#101a2a)}
+.atlas-detail h3{margin:0 0 3px;color:#f2e2c3;font:400 clamp(1.35rem,2.7vw,2.1rem)/1.2 Georgia,serif;letter-spacing:-.025em}
+.atlas-detail p{margin:0;color:#b5c3d4;font-size:.96rem}
+.atlas-detail .atlas-kicker{display:block;font-size:.69rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.atlas-caption{margin:0 0 32px;color:var(--muted);font-size:.79rem;text-align:right}
+.learning-finale{margin-top:34px;position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:18px;min-height:275px;border:1px solid #3c4d63;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 84% 55%,#29455b 0,#142539 33%,#111c2d 65%);padding:35px 36px}
+.learning-finale h3{font:400 clamp(1.8rem,3.8vw,3.15rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:#f5e4c4;margin:0 0 14px}
+.learning-finale p{max-width:660px;color:#bac8d8;margin:0 0 14px;line-height:1.7}
+.learning-finale .learning-motto{color:#e5c995;font:italic 1.09rem/1.5 Georgia,serif;margin:14px 0 18px}
+.learning-globe{width:100%;aspect-ratio:1.3;display:block;max-height:275px;object-fit:contain}
+@media(max-width:850px){.atlas-nav{grid-template-columns:repeat(3,1fr)}.atlas-detail{gap:18px;padding:22px}.learning-finale{padding:25px}}
+@media(max-width:640px){.atlas-canvas{aspect-ratio:1.15;object-fit:contain}.atlas-hud{font-size:.58rem;top:10px;left:12px}.atlas-tools{bottom:8px;right:8px}.atlas-tools button{width:36px;height:36px}.atlas-nav{grid-template-columns:repeat(2,1fr)}.atlas-tab:first-child{grid-column:1/-1}.atlas-tab{min-height:44px;font-size:.75rem;padding:11px 6px}.atlas-detail{grid-template-columns:1fr;gap:12px;padding:20px}.atlas-caption{text-align:left}.learning-finale{grid-template-columns:1fr;padding:24px}.learning-globe{max-height:180px;grid-row:1}.learning-finale .btn{width:100%}}
+@media print{.atlas-stage,.atlas-nav,.atlas-caption,.learning-globe{display:none!important}.capability-atlas,.atlas-detail,.learning-finale{display:block;background:none;color:#333;box-shadow:none;border-color:#ccc}.atlas-detail h3,.atlas-detail p,.learning-finale h3,.learning-finale p{color:#333}.atlas-detail .atlas-kicker{color:#333}.learning-finale .btn{display:none}}
 
 /* A scroll-driven, original 3D city flythrough. */
 .city-journey{height:214vh;padding:0;position:relative;isolation:isolate;background:#0b1527;border-top:1px solid #30445b;border-bottom:1px solid #30445b;overflow:visible!important}
@@ -237,7 +250,11 @@
 <div><span class="phase-icon">03</span><h3>Monitor</h3><p>Track status, risks, commercial records and performance data.</p></div>
 <div><span class="phase-icon">04</span><h3>Improve</h3><p>Identify root causes, refine processes and support reliable service delivery.</p></div>
 </div></details></div></section>
-<section id="skills"><div class="scene-layer scene-network" aria-hidden="true"><canvas class="scene-canvas" data-scene="network" width="1440" height="820"></canvas></div><div class="wrap"><div class="section-head"><div class="eyebrow">Core capabilities</div><h2 class="section-title">Building a multidisciplinary toolkit.</h2><p>Transferable capabilities developed through implementation and operational challenges, structured learning and an adaptable, technology-enabled approach.</p></div><div class="capability-gallery" aria-label="Interactive capability visualizations"><article class="capability-card"><div class="capability-stage"><canvas class="capability-canvas" data-model="stakeholders" width="840" height="420" role="img" aria-label="A central project hub connected to six stakeholder groups."></canvas><button type="button" class="rotate-model" aria-label="Rotate Stakeholder management illustration" title="Rotate view">↻</button></div><div class="capability-content"><h3>Stakeholder management</h3><p>Relationship mapping, expectation alignment, communication and coordinated action across clients, vendors, technical teams and public-sector stakeholders.</p></div></article><article class="capability-card"><div class="capability-stage"><canvas class="capability-canvas" data-model="thinking" width="840" height="420" role="img" aria-label="A three-stage decision network comparing alternative paths and converging on an informed decision."></canvas><button type="button" class="rotate-model" aria-label="Rotate Strong critical thinking illustration" title="Rotate view">↻</button></div><div class="capability-content"><h3>Strong critical thinking</h3><p>Question assumptions, validate evidence, diagnose root causes and weigh alternatives before making practical, informed recommendations.</p></div></article><article class="capability-card"><div class="capability-stage"><canvas class="capability-canvas" data-model="business" width="840" height="420" role="img" aria-label="An illustrative comparative 3D bar model with a trend line; it contains no actual project data."></canvas><button type="button" class="rotate-model" aria-label="Rotate Business analytics illustration" title="Rotate view">↻</button></div><div class="capability-content"><h3>Business analytics</h3><p>Translate operational information into business insights: KPI monitoring, cost tracking, process performance and evidence-led decisions.</p></div></article><article class="capability-card"><div class="capability-stage"><canvas class="capability-canvas" data-model="data" width="840" height="420" role="img" aria-label="An illustrative three-dimensional data cloud and analytical surface; it contains no actual project data."></canvas><button type="button" class="rotate-model" aria-label="Rotate Data analysis & visualization illustration" title="Rotate view">↻</button></div><div class="capability-content"><h3>Data analysis & visualization</h3><p>Clean and validate datasets, identify patterns and anomalies, and communicate actionable insights using Excel, dashboards and visual reporting.</p></div></article></div><p class="model-note">Interactive conceptual models · Drag or select the rotate control to explore. Illustrative data only.</p><div class="grid3">
+<section id="skills"><div class="scene-layer scene-network" aria-hidden="true"><canvas class="scene-canvas" data-scene="network" width="1440" height="820"></canvas></div><div class="wrap"><div class="section-head"><div class="eyebrow">Core capabilities</div><h2 class="section-title">A multidisciplinary mindset.</h2><p>Transferable capabilities developed through implementation and operational challenges, structured learning and an adaptable, technology-enabled approach.</p></div><div class="capability-atlas" aria-label="Interactive multidisciplinary capability atlas">
+<div class="atlas-stage"><canvas class="atlas-canvas" width="1200" height="650" role="img" aria-label="Interactive three-dimensional conceptual district map with four connected capability environments: stakeholder hub, decision landscape, business analytics towers and data visualization terrain. Use the navigation and camera controls to explore."></canvas><div class="atlas-hud" aria-hidden="true"><i></i><span>Capability atlas · Overview</span></div><div class="atlas-tools" role="group" aria-label="Camera controls"><button type="button" data-atlas="left" aria-label="Rotate view left" title="Rotate left">↶</button><button type="button" data-atlas="right" aria-label="Rotate view right" title="Rotate right">↷</button><button type="button" data-atlas="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" data-atlas="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-atlas="reset" aria-label="Reset to overview" title="Reset view">⌂</button></div></div>
+<div class="atlas-nav" role="group" aria-label="Navigate capability districts"><button type="button" class="atlas-tab" aria-pressed="true">Overview</button><button type="button" class="atlas-tab" aria-pressed="false">Stakeholder management</button><button type="button" class="atlas-tab" aria-pressed="false">Critical thinking</button><button type="button" class="atlas-tab" aria-pressed="false">Business analytics</button><button type="button" class="atlas-tab" aria-pressed="false">Data visualization</button></div>
+<div class="atlas-detail" aria-live="polite"><div><span class="atlas-kicker">Multidisciplinary expertise</span><h3>A world of connected capabilities.</h3></div><p>Explore four connected environments to see how stakeholder engagement, critical thinking, business analytics and data visualization support project management and PMO.</p></div>
+<noscript><p>Stakeholder management: relationship mapping and alignment. Critical thinking: evaluate evidence and alternatives. Business analytics: KPI monitoring and business insight. Data analysis and visualization: validate data and communicate patterns.</p></noscript></div><p class="atlas-caption">Select a destination to move through the environment. Drag to orbit, or use the camera controls. Conceptual visualization; no actual project data.</p><div class="grid3">
 <article class="skill"><div class="glyph">◎</div><h3>Project management</h3><p>Planning support, schedule and milestone tracking, dependencies, risk and issue coordination.</p></article>
 <article class="skill"><div class="glyph">⌘</div><h3>PMO & governance</h3><p>Status reporting, audit-ready documentation, stakeholder alignment and change tracking.</p></article>
 <article class="skill"><div class="glyph">◇</div><h3>Strategic bid support</h3><p>Public-sector tender screening, PQ/TQ assessments, RFP analysis and compliance matrices.</p></article>
@@ -247,7 +264,7 @@
 <article class="skill"><div class="glyph">↗</div><h3>Adaptability &amp; cross-functional collaboration</h3><p>Translate technical issues into business priorities, communicate across disciplines, learn unfamiliar domains and maintain composure under changing requirements.</p></article>
 <article class="skill"><div class="glyph">◉</div><h3>Process excellence &amp; business analysis</h3><p>Lean Six Sigma methods, root-cause analysis, process mapping, risk awareness and structured improvement opportunities.</p></article>
 <article class="skill"><div class="glyph">▧</div><h3>Digital productivity &amp; automation</h3><p>Microsoft 365, Copilot, Power Platform, Power BI and Power Automate learning; AI-enabled reporting and workflow design.</p></article>
-</div></div></section>
+</div><div class="learning-finale"><div><h3>Skills travel. Curiosity compounds.</h3><p>My focus is on globally transferable skills that can create value across industries, cultures and evolving project environments. Beyond any single tool or discipline, my greatest differentiator is the capacity to learn: to question, absorb, adapt and turn new knowledge into meaningful action.</p><p class="learning-motto">“The most enduring capability is the ability to keep learning.”</p><a class="btn" href="#education">Explore my learning journey</a></div><canvas class="learning-globe" width="540" height="370" aria-hidden="true"></canvas></div></div></section>
 <section id="education"><div class="scene-layer scene-circuits" aria-hidden="true"><canvas class="scene-canvas" data-scene="circuits" width="1440" height="820"></canvas></div><div class="wrap"><div class="section-head"><div class="eyebrow">Professional learning &amp; credentials</div><h2 class="section-title">Continuous learning. Greater business value.</h2><p>Completed certifications, professional certificates, specializations, courses and practical job simulations. I am actively pursuing further learning to strengthen my expertise and apply it to real business challenges.</p></div>
 <div class="credential-toolbar" hidden><div class="filters" role="group" aria-label="Filter credentials"><button type="button" class="filter is-current" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="project" aria-pressed="false">Project &amp; process</button><button type="button" class="filter" data-filter="business" aria-pressed="false">Business &amp; procurement</button><button type="button" class="filter" data-filter="ai" aria-pressed="false">AI &amp; digital</button><button type="button" class="filter" data-filter="risk" aria-pressed="false">Risk simulations</button></div><p class="credential-count" role="status" aria-live="polite"></p></div>
 <div class="credential-group" data-category="project"><h3 class="credential-group-title">Project management &amp; process excellence</h3><div class="credential-grid">
@@ -413,59 +430,69 @@ const menu=document.querySelector('.menu'),links=document.querySelector('#nav-li
 
 
 ;(()=>{
-const colors={gold:'#e2bd78',goldDark:'#99733c',goldMid:'#c4a064',blue:'#85bbdf',blueDark:'#385d83',blueMid:'#608dae',ice:'#b0e0f1',grid:'#6588ab'};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const TAU=2*Math.PI;
-function model(canvas){
- const c=canvas.getContext('2d');if(!c)return;
- const type=canvas.dataset.model, W=canvas.width,H=canvas.height,base=-.58;let yaw=base,drag=null;
- const pts=[],faces=[],edges=[],dots=[];
- function line(a,b,col=colors.blue,alpha=.6,width=1.6){edges.push({a,b,col,alpha,width});}
- function dot(p,r=4,col=colors.gold){dots.push({p,r,col});}
- function cube(x,y,z,w,d,h,gold=false){
-  const p=[[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],[x-w/2,y+h,z-d/2],[x+w/2,y+h,z-d/2],[x+w/2,y+h,z+d/2],[x-w/2,y+h,z+d/2]];
-  const [top,mid,dark]=gold?[colors.gold,colors.goldMid,colors.goldDark]:[colors.blue,colors.blueMid,colors.blueDark];
-  [[0,1,2,3,dark],[0,1,5,4,dark],[1,2,6,5,mid],[2,3,7,6,dark],[3,0,4,7,mid],[4,5,6,7,top]].forEach(f=>faces.push({ps:f.slice(0,4).map(i=>p[i]),col:f[4]}));
- }
- function ring(x,y,z,r,col,alpha=.4){for(let j=0;j<48;j++){let a=j/48*TAU,b=(j+1)/48*TAU;line([x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],col,alpha,1.4);}}
- function platform(x,z,w,d,gold=false){cube(x,-.15,z,w,d,.15,gold);}
- for(let i=-5;i<=5;i++){line([i,-.22,-5],[i,-.22,5],colors.grid,.16,.9);line([-5,-.22,i],[5,-.22,i],colors.grid,.16,.9);}
- if(type==='stakeholders'){
-  ring(0,.07,0,3.6,colors.gold,.62);ring(0,.05,0,4.2,colors.blue,.3);platform(0,0,1.9,1.9,true);cube(0,0,0,1.27,1.27,1.7,true);dot([0,1.95,0],9,colors.gold);
-  for(let i=0;i<6;i++){const a=i*TAU/6+.22,x=3.6*Math.cos(a),z=3.6*Math.sin(a);platform(x,z,1.42,1.42);cube(x,0,z,.85,.85,1.05,i===1||i===4);dot([x,1.28,z],5,i===1||i===4?colors.gold:colors.ice);line([0,.84,0],[x,.84,z],i%2?colors.blue:colors.gold,.88,2.2);line([x,.84,z],[x,1.28,z],colors.ice,.6,1.2);}
- }else if(type==='thinking'){
-  const stages=[[[-4,0,0]],[[-1.5,0,-2.5],[-1.5,0,0],[-1.5,0,2.5]],[[1,0,-1.7],[1,0,1.7]],[[4,0,0]]];
-  stages.forEach((level,k)=>level.forEach(([x,y,z],j)=>{let gold=k===3||k===0||(k===2&&j===0);platform(x,z,1.5,1.5,gold);cube(x,0,z,.9,.9,k===3?2.25:1.1,gold);dot([x,k===3?2.5:1.35,z],gold?7:4,gold?colors.gold:colors.ice);if(k)stages[k-1].forEach(([a,b,d],i)=>{let chosen=(k===1&&j===0)||(k===2&&j===0&&i===0)||(k===3&&i===0);line([a,.7,d],[x,.7,z],chosen?colors.gold:colors.blue,chosen?.95:.37,chosen?3:1.3);});}));
-  ring(4,.02,0,1.3,colors.gold,.65);ring(4,.02,0,1.65,colors.gold,.25);
- }else if(type==='business'){
-  const h1=[1.0,1.6,1.35,2.2,2.7],h2=[1.45,1.8,2.05,2.8,3.45];
-  for(let x=-4.8;x<=4.8;x+=1.2)line([x,.01,-2.9],[x,.01,2.9],colors.blue,.25,1.4);
-  for(let i=0;i<5;i++){let x=-3.9+i*1.95;cube(x,0,-1.15,.9,1.02,h1[i]);cube(x,0,1.0,.9,1.02,h2[i],true);const p=[x,h2[i]+.4,1];dot(p,4,colors.ice);if(i)line([x-1.95,h2[i-1]+.4,1],p,colors.ice,.96,2.5);}
-  for(let y=1;y<=4;y++)line([-4.8,y,-2.9],[4.8,y,-2.9],colors.blue,.19,1);
- }else{
-  const surface=(x,z)=>1.15+.8*Math.sin(x*.72)*Math.cos(z*.73)+.16*x;
-  for(let i=-4;i<=4;i++){line([i,.01,-4],[i,.01,4],colors.blue,.24,1.4);line([-4,.01,i],[4,.01,i],colors.blue,.24,1.4);}
-  for(let x=-4;x<=4;x++){for(let z=-3;z<=3;z++){let y=surface(x,z);dot([x,y,z],2.5,y>1.8?colors.gold:colors.blue);if(x<4)line([x,y,z],[x+1,surface(x+1,z),z],colors.blue,.45,1.4);if(z<3)line([x,y,z],[x,surface(x,z+1),z+1],colors.blue,.45,1.4);}}
-  [[-3,-2],[-1,2],[2,-2],[3,1]].forEach(([x,z],i)=>{let y=surface(x,z)+1.2+i*.15;line([x,.05,z],[x,y,z],colors.gold,.34,1.2);dot([x,y,z],5,colors.gold);ring(x,.04,z,.36,colors.gold,.6);});
- }
- function project(p){let [x,y,z]=p,co=Math.cos(yaw),si=Math.sin(yaw),X=x*co-z*si,Z=x*si+z*co;let scale=47, tilt=.72;return [W/2+X*scale,H*.57+(Z*Math.sin(tilt)-y*Math.cos(tilt))*scale,Z*Math.cos(tilt)+y*Math.sin(tilt)];}
- function path(a){c.beginPath();a.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));}
- function render(){
-  c.clearRect(0,0,W,H);
-  const glow=c.createRadialGradient(W*.5,H*.52,25,W*.5,H*.52,370);glow.addColorStop(0,'#50759b24');glow.addColorStop(1,'#50759b00');c.fillStyle=glow;c.fillRect(0,0,W,H);
-  const objects=[];
-  edges.forEach(e=>{let a=project(e.a),b=project(e.b);objects.push({depth:(a[2]+b[2])/2,paint(){path([a,b]);c.globalAlpha=e.alpha;c.strokeStyle=e.col;c.lineWidth=e.width;c.stroke();c.globalAlpha=1;}})});
-  faces.forEach(f=>{let a=f.ps.map(project);objects.push({depth:a.reduce((sum,p)=>sum+p[2],0)/a.length,paint(){path(a);c.closePath();c.fillStyle=f.col;c.fill();c.strokeStyle='#c3dbef35';c.lineWidth=1;c.stroke();}})});
-  dots.forEach(d=>{let p=project(d.p);objects.push({depth:p[2]+.01,paint(){c.beginPath();c.arc(p[0],p[1],d.r,0,TAU);c.fillStyle=d.col;c.shadowColor=d.col;c.shadowBlur=12;c.fill();c.shadowBlur=0;}})});
-  objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.paint());
- }
- render();
- canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){drag={x:e.clientX,yaw};canvas.setPointerCapture(e.pointerId);}});
- canvas.addEventListener('pointermove',e=>{if(drag){yaw=drag.yaw+(e.clientX-drag.x)*.013;render();}});
- ['pointerup','pointercancel','lostpointercapture'].forEach(event=>canvas.addEventListener(event,()=>{drag=null;}));
- const button=canvas.parentElement.querySelector('.rotate-model');button.addEventListener('click',()=>{yaw+=Math.PI/5;render();});
+const host=document.querySelector('.capability-atlas'), canvas=host?.querySelector('.atlas-canvas');if(!canvas)return;
+const c=canvas.getContext('2d');if(!c)return;
+const W=canvas.width,H=canvas.height,TAU=Math.PI*2, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const palettes={stone:['#36536b','#263e53','#192d42'],glass:['#91c7dc','#487e9f','#254660'],gold:['#e4c28b','#a88752','#655039'],dark:['#253a51','#1a2d40','#112336'],blue:['#5c9cbe','#315d7d','#23445e']};
+const faces=[], edges=[], dots=[], areas=[];
+const zones=[
+ {id:'stakeholders',x:-8,z:-7,title:'Stakeholder management',kicker:'Alignment & collaboration',desc:'Relationship mapping, expectation alignment, communication and coordinated action across clients, vendors, technical teams and public-sector stakeholders.'},
+ {id:'thinking',x:8,z:-7,title:'Strong critical thinking',kicker:'Evidence & judgement',desc:'Question assumptions, validate evidence, diagnose root causes and weigh alternatives before making practical, informed recommendations.'},
+ {id:'business',x:-8,z:7,title:'Business analytics',kicker:'Performance & business value',desc:'Translate operational information into business insights: KPI monitoring, cost tracking, process performance and evidence-led decisions.'},
+ {id:'data',x:8,z:7,title:'Data analysis & visualization',kicker:'Patterns & actionable insight',desc:'Clean and validate datasets, identify patterns and anomalies, and communicate actionable insights using Excel, dashboards and visual reporting.'}
+];
+const overview={title:'A world of connected capabilities.',kicker:'Multidisciplinary expertise',desc:'Explore four connected environments to see how stakeholder engagement, critical thinking, business analytics and data visualization support project management and PMO.'};
+function line(a,b,col='#6fa4c8',alpha=.55,width=1){edges.push({a,b,col,alpha,width})}
+function point(x,y,z,r=2,col='#e9cc92'){dots.push({p:[x,y,z],r,col})}
+function face(ps,col,stroke='#9ab7ce30'){faces.push({ps,col,stroke})}
+function box(x,y,z,w,d,h,palette='stone'){const [t,m,b]=palettes[palette];const a=[[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],[x-w/2,y+h,z-d/2],[x+w/2,y+h,z-d/2],[x+w/2,y+h,z+d/2],[x-w/2,y+h,z+d/2]];[[0,1,5,4,b],[1,2,6,5,m],[2,3,7,6,b],[3,0,4,7,m],[4,5,6,7,t]].forEach(f=>face(f.slice(0,4).map(i=>a[i]),f[4]));}
+function ring(x,y,z,r,col='#d9b97b',alpha=.6,width=1.5){for(let j=0;j<56;j++){const a=j*TAU/56,b=(j+1)*TAU/56;line([x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],col,alpha,width)}}
+function tower(x,z,w,d,h,kind='glass',y=.35){box(x,y,z,w,d,h,kind);for(let v=y+.45;v<y+h-.15;v+=.52){line([x-w/2,v,z+d/2+.012],[x+w/2,v,z+d/2+.012],'#adcddd',.38,.7);line([x+w/2+.012,v,z-d/2],[x+w/2+.012,v,z+d/2],'#adcddd',.32,.7);if(Math.round(v*10)%3===0){point(x+w*.29,v,z+d/2+.03,1.1,'#e4c28b')}}}
+function disk(x,z,r,y,pal){const ps=[];for(let a=0;a<TAU;a+=TAU/40)ps.push([x+r*Math.cos(a),y,z+r*Math.sin(a)]);face(ps,pal);ring(x,y+.025,z,r,'#d1b27b',.72,1.4)}
+function base(x,z){box(x,-.37,z,12.2,11.6,.37,'dark');box(x,.0,z,11.7,11.1,.22,'stone');for(let i=-5;i<=5;i++){line([x+i,.24,z-5.3],[x+i,.24,z+5.3],'#86a6bf',.13,.8);line([x-5.5,.24,z+i],[x+5.5,.24,z+i],'#86a6bf',.13,.8)}for(let s of [-1,1]){line([x-5.8,.26,z+s*5.5],[x+5.8,.26,z+s*5.5],'#e6c489',.57,1.3);line([x+s*5.8,.26,z-5.5],[x+s*5.8,.26,z+5.5],'#8bbfd9',.48,1.1)}}
+for(let i=-19;i<=19;i++){line([i,-.55,-17],[i,-.55,17],'#7298b9',.13,.8);line([-19,-.55,i*.88],[19,-.55,i*.88],'#7298b9',.13,.8)}
+box(0,-.42,0,2.2,27,.17,'dark');box(0,-.42,0,32,2.2,.17,'dark');
+for(let i=-15;i<15;i+=1.4){line([i,-.18,0],[i+.55,-.18,0],'#d7b879',.65,1.4);line([0,-.18,i],[0,-.18,i+.55],'#d7b879',.65,1.4)}
+disk(0,0,1.24,-.10,'#284259');ring(0,-.08,0,.76,'#f2d396',.9,2.2);point(0,.25,0,4);
+zones.forEach(({x,z})=>base(x,z));
+// Central collaboration pavilion / connected partners
+{const {x,z}=zones[0];disk(x,z,2.15,.32,'#203c54');ring(x,.38,z,2.45,'#dabc82',.9,2.2);tower(x,z,1.8,1.8,3.5,'gold');box(x,3.85,z,2.4,2.4,.18,'gold');ring(x,4.09,z,1.5,'#bde3f1',.8,1.8);point(x,4.4,z,5);
+ for(let i=0;i<6;i++){let a=i*TAU/6+.1,px=x+3.9*Math.cos(a),pz=z+3.9*Math.sin(a);disk(px,pz,1.12,.32,'#284359');tower(px,pz,1.15,1.15,1.1+(i%3)*.55,i%3===0?'gold':'glass');line([x,.42,z],[px,.42,pz],'#d6bb87',.88,2.3);point(px,.5,pz,2.8);ring(px,.36,pz,1.28,'#a4cee4',.6)}} 
+// Decision landscape: branching evidence, compare and converge.
+{const {x,z}=zones[1];const levels=[[[-4,0]], [[-1.8,-3],[-1.8,0],[-1.8,3]],[[.9,-2],[.9,2]],[[4,0]]];levels.forEach((list,k)=>list.forEach(([dx,dz],j)=>{let gx=x+dx,gz=z+dz,chosen=k===0||k===3||j===0;box(gx,.28,gz,1.65,1.65,.28,chosen?'gold':'dark');tower(gx,gz,.94,.94,k===3?2.65:1+(j%2)*.4,chosen?'gold':'glass',.56);point(gx,k===3?3.44:1.86+(j%2)*.4,gz,chosen?4:2.3,chosen?'#f3d698':'#a3daed');if(k)levels[k-1].forEach(([ax,az],i)=>{let select=chosen&&i===0;line([x+ax,.62,z+az],[gx,.62,gz],select?'#f1ce8b':'#8caac7',select?.98:.30,select?3:1.1)})}));ring(x+4,.65,z,1.43,'#ecc782',.9,2);ring(x+4,.65,z,1.83,'#ecc782',.42,1.2)}
+// Business analytics: architectural KPI bars, dual series and trend path.
+{const {x,z}=zones[2];const a=[1.0,1.65,1.35,2.4,3.0],b=[1.6,2.15,2.7,3.35,4.3];for(let i=0;i<5;i++){let px=x-4+i*2;box(px,.25,z,1.45,6.4,.12,'dark');tower(px,z-1.45,1.1,1.3,a[i],'blue');tower(px,z+1.45,1.1,1.3,b[i],'gold');point(px,b[i]+.75,z+1.45,3.2,'#c1e7f3');if(i)line([px-2,b[i-1]+.75,z+1.45],[px,b[i]+.75,z+1.45],'#c4eaf7',.95,2.7)}for(let i=1;i<=5;i++)line([x-5,i,z-4.8],[x+5,i,z-4.8],'#93b3c9',.28,.8)}
+// Data terrain: meshed surface, vertical observations and highlighted signals.
+{const {x,z}=zones[3];const f=(i,j)=>1.1+.6*Math.sin(i*.8)*Math.cos(j*.8)+.27*(i+4);for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){let ps=[[x+i,f(i,j),z+j],[x+i+1,f(i+1,j),z+j],[x+i+1,f(i+1,j+1),z+j+1],[x+i,f(i,j+1),z+j+1]];face(ps,(i+j)%2===0?'#315c78a8':'#26455fb0','#82bad378');}
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){point(x+i,f(i,j),z+j,1.35,'#b0dfef');if((i+j)%4===0)line([x+i,.28,z+j],[x+i,f(i,j),z+j],'#9abece',.28,.75);}
+ [[-3,-3],[-1,2],[2,-2],[3,2]].forEach(([i,j],k)=>{let h=f(i,j)+.7+k*.23;line([x+i,.32,z+j],[x+i,h,z+j],'#e4bf81',.88,1.6);point(x+i,h,z+j,4,'#f2d59e');ring(x+i,.3,z+j,.5,'#e7c58e',.7)})}
+let camera={x:0,z:0,yaw:-.48,tilt:.70,zoom:22},target={...camera},active=-1,frame=0,drag=null;
+const tabs=[...host.querySelectorAll('.atlas-tab')], title=host.querySelector('.atlas-detail h3'), kicker=host.querySelector('.atlas-kicker'), desc=host.querySelector('.atlas-detail p'), hud=host.querySelector('.atlas-hud span');
+function project([x,y,z]){let dx=x-camera.x,dz=z-camera.z,co=Math.cos(camera.yaw),si=Math.sin(camera.yaw),xx=dx*co-dz*si,zz=dx*si+dz*co;const k=1+zz*.006;return [W/2+xx*camera.zoom*k,H*.51+(zz*Math.sin(camera.tilt)-y*Math.cos(camera.tilt))*camera.zoom*k,zz*Math.cos(camera.tilt)+y*Math.sin(camera.tilt)]}
+function path(ps){c.beginPath();ps.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]))}
+function render(){c.clearRect(0,0,W,H);let glow=c.createRadialGradient(W*.5,H*.49,50,W*.5,H*.49,W*.52);glow.addColorStop(0,'#457d9a25');glow.addColorStop(1,'#0b142200');c.fillStyle=glow;c.fillRect(0,0,W,H);
+ const items=[];faces.forEach(f=>{let ps=f.ps.map(project);items.push({d:ps.reduce((a,p)=>a+p[2],0)/ps.length-.02,p(){path(ps);c.closePath();c.fillStyle=f.col;c.fill();c.strokeStyle=f.stroke;c.lineWidth=.85;c.stroke()}})});
+ edges.forEach(e=>{let a=project(e.a),b=project(e.b);items.push({d:(a[2]+b[2])/2+.02,p(){path([a,b]);c.globalAlpha=e.alpha;c.strokeStyle=e.col;c.lineWidth=e.width;c.stroke();c.globalAlpha=1}})});
+ dots.forEach(d=>{let p=project(d.p);items.push({d:p[2]+.03,p(){c.beginPath();c.arc(p[0],p[1],d.r,0,TAU);c.fillStyle=d.col;c.shadowColor=d.col;c.shadowBlur=d.r>2?10:2;c.fill();c.shadowBlur=0}})});
+ items.sort((a,b)=>a.d-b.d);items.forEach(i=>i.p());
+ if(active<0&&camera.zoom<30){c.font='600 15px system-ui';c.textAlign='center';zones.forEach(z=>{let p=project([z.x,5.25,z.z]);let l=z.id==='data'?'Data visualization':z.id==='thinking'?'Critical thinking':z.title;let tw=c.measureText(l).width+22;c.fillStyle='#0c1727e8';c.fillRect(p[0]-tw/2,p[1]-13,tw,27);c.strokeStyle='#677b9260';c.strokeRect(p[0]-tw/2,p[1]-13,tw,27);c.fillStyle='#ecd7ae';c.fillText(l,p[0],p[1]+5)})}
 }
-document.querySelectorAll('.capability-canvas').forEach(model);
+function step(){frame=0;let moving=false;for(let k in camera){let d=target[k]-camera[k];if(Math.abs(d)>.001){camera[k]+=d*.12;moving=true}else camera[k]=target[k]}render();if(moving)frame=requestAnimationFrame(step)}
+function move(change){Object.assign(target,change);if(reduced.matches){Object.assign(camera,target);render();return}if(!frame)frame=requestAnimationFrame(step)}
+function select(i){active=i;let data=i<0?overview:zones[i];tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i+1)));title.textContent=data.title;kicker.textContent=data.kicker;desc.textContent=data.desc;hud.textContent=i<0?'Capability atlas · Overview':data.title;move(i<0?{x:0,z:0,yaw:-.48,tilt:.70,zoom:22}:{x:data.x,z:data.z,yaw:-.38,tilt:.66,zoom:46})}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>select(j-1)));
+host.querySelector('[data-atlas="left"]').addEventListener('click',()=>move({yaw:target.yaw-.45}));
+host.querySelector('[data-atlas="right"]').addEventListener('click',()=>move({yaw:target.yaw+.45}));
+host.querySelector('[data-atlas="in"]').addEventListener('click',()=>move({zoom:Math.min(65,target.zoom*1.16)}));
+host.querySelector('[data-atlas="out"]').addEventListener('click',()=>move({zoom:Math.max(16,target.zoom/1.16)}));
+host.querySelector('[data-atlas="reset"]').addEventListener('click',()=>select(-1));
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'){drag={x:e.clientX,y:e.clientY,yaw:target.yaw,tilt:target.tilt};canvas.setPointerCapture(e.pointerId)}});
+canvas.addEventListener('pointermove',e=>{if(drag)move({yaw:drag.yaw+(e.clientX-drag.x)*.009,tilt:Math.max(.36,Math.min(1.09,drag.tilt+(e.clientY-drag.y)*.003))})});
+['pointerup','pointercancel','lostpointercapture'].forEach(e=>canvas.addEventListener(e,()=>drag=null));
+reduced.addEventListener('change',()=>{if(reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;Object.assign(camera,target);render()}});
+render();
+// Global sphere, drawn from spherical coordinates, with precise network arcs.
+const globe=document.querySelector('.learning-globe');if(globe){let g=globe.getContext('2d');if(g){let w=globe.width,h=globe.height,r=Math.min(w,h)*.39,cx=w*.51,cy=h*.5;function p(lat,lon){let a=lat*Math.PI/180,b=(lon+22)*Math.PI/180;return [cx+r*Math.cos(a)*Math.sin(b),cy-r*Math.sin(a),Math.cos(a)*Math.cos(b)]}let grad=g.createRadialGradient(cx-r*.3,cy-r*.3,r*.04,cx,cy,r);grad.addColorStop(0,'#3a6478');grad.addColorStop(1,'#14283b');g.fillStyle=grad;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();g.strokeStyle='#d9be8877';g.lineWidth=1.4;g.stroke();function curve(coords,color){g.strokeStyle=color;g.beginPath();let on=false;coords.forEach(v=>{let pos=p(...v);if(pos[2]<0){on=false;return}if(on)g.lineTo(pos[0],pos[1]);else g.moveTo(pos[0],pos[1]);on=true});g.stroke()}for(let lat=-70;lat<=70;lat+=20)curve(Array.from({length:181},(_,i)=>[lat,i*2-180]),'#b3d0df38');for(let lon=-180;lon<180;lon+=20)curve(Array.from({length:91},(_,i)=>[i*2-90,lon]),'#b3d0df38');let nodes=[[28,14],[8,54],[44,-38],[-22,26],[40,48],[-8,-65],[60,-14]];let hub=p(8,54);nodes.forEach(([a,b])=>{let pos=p(a,b);if(pos[2]<0)return;g.strokeStyle='#d7ba8170';g.beginPath();g.moveTo(hub[0],hub[1]);g.quadraticCurveTo((pos[0]+hub[0])/2,Math.min(pos[1],hub[1])-20,pos[0],pos[1]);g.stroke();g.beginPath();g.arc(pos[0],pos[1],3.6,0,TAU);g.fillStyle='#eed196';g.shadowColor='#e8c27f';g.shadowBlur=10;g.fill();g.shadowBlur=0});g.ellipse(cx,cy,r*1.23,r*.48,-.55,0,TAU);g.strokeStyle='#d7ba8138';g.stroke();}}
 })();
 
 ;(()=>{
